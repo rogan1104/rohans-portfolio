@@ -1,0 +1,16 @@
+server.port=8081
+
+# Required database settings (provide via environment variables or a local gitignored application.properties)
+spring.datasource.url=${SPRING_DATASOURCE_URL:jdbc:postgresql://YOUR_HOST:6543/postgres}
+spring.datasource.hikari.data-source-properties.prepareThreshold=0
+spring.jpa.properties.hibernate.jdbc.lob.non_contextual_creation=true
+spring.datasource.hikari.maximum-pool-size=5
+spring.datasource.username=${SPRING_DATASOURCE_USERNAME:YOUR_DB_USERNAME}
+spring.datasource.password=${SPRING_DATASOURCE_PASSWORD:YOUR_DB_PASSWORD}
+
+# Optional GitHub token for higher API rate limits during project sync.
+# Public repository listing works without a token.
+github.token=${GITHUB_TOKEN:}
+
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
