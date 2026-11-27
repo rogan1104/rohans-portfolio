@@ -9,7 +9,6 @@ import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
 
-import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -116,13 +115,5 @@ public class CodeChefService {
         entry.setContestDate(LocalDateTime.now());
 
         historyRepository.save(entry);
-    }
-
-    // ==============================
-    // CRON — Every Friday 11 PM
-    // ==============================
-    @Scheduled(cron = "0 0 23 ? * FRI")
-    public void autoUpdateEveryFriday() {
-        fetchAndStoreCodeChefData();
     }
 }

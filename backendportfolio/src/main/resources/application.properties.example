@@ -12,5 +12,8 @@ spring.datasource.password=${SPRING_DATASOURCE_PASSWORD:YOUR_DB_PASSWORD}
 # Public repository listing works without a token.
 github.token=${GITHUB_TOKEN:}
 
+# Scheduler timezone for all @Scheduled cron expressions
+spring.task.scheduling.timezone=Asia/Kolkata
+
 spring.jpa.hibernate.ddl-auto=update
 spring.jpa.show-sql=true
