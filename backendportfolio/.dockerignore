@@ -1,0 +1,32 @@
+# Build outputs
+target/
+build/
+out/
+
+# Local secrets and env files — never copy into the image
+src/main/resources/application.properties
+.env
+.env.*
+*.local
+**/application-local.properties
+**/application-secret.properties
+credentials.json
+service-account*.json
+*.pem
+*.key
+
+# VCS / IDE / OS
+.git/
+.gitignore
+.idea/
+.vscode/
+*.iml
+.DS_Store
+**/.DS_Store
+
+# Docs / misc
+HELP.md
+README.md
+*.md
+Dockerfile*
+.dockerignore

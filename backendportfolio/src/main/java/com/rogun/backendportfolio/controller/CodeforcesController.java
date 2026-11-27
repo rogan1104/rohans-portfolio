@@ -9,7 +9,10 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/codeforces")
-@CrossOrigin( origins = "http://localhost:8080")
+@CrossOrigin(origins = {
+        "http://localhost:8080",
+        "https://rohans-portfolio-4tro.onrender.com"
+})
 public class CodeforcesController {
 
     private final CodeforcesRatingHistoryRepository repository;

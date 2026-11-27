@@ -1,10 +1,14 @@
-server.port=8081
+# Render sets PORT; Spring Boot also accepts SERVER_PORT.
+# Docker ENTRYPOINT passes -Dserver.port=${PORT} as a belt-and-suspenders default.
+server.port=${PORT:10000}
+server.address=0.0.0.0
 
-# Required database settings (provide via environment variables or a local gitignored application.properties)
+# Required database settings (provide via environment variables on Render)
 spring.datasource.url=${SPRING_DATASOURCE_URL:jdbc:postgresql://YOUR_HOST:6543/postgres}
 spring.datasource.hikari.data-source-properties.prepareThreshold=0
 spring.jpa.properties.hibernate.jdbc.lob.non_contextual_creation=true
-spring.datasource.hikari.maximum-pool-size=5
+# Keep pool small on Render free (512MB). 2–3 is safer than 5.
+spring.datasource.hikari.maximum-pool-size=${SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE:3}
 spring.datasource.username=${SPRING_DATASOURCE_USERNAME:YOUR_DB_USERNAME}
 spring.datasource.password=${SPRING_DATASOURCE_PASSWORD:YOUR_DB_PASSWORD}
 
@@ -16,4 +20,5 @@ github.token=${GITHUB_TOKEN:}
 spring.task.scheduling.timezone=Asia/Kolkata
 
 spring.jpa.hibernate.ddl-auto=update
-spring.jpa.show-sql=true
+# Prefer false in production to reduce log/CPU overhead on free tier
+spring.jpa.show-sql=false

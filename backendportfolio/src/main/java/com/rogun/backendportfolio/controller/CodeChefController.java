@@ -12,7 +12,10 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/codechef")
-@CrossOrigin(origins = "http://localhost:8080")
+@CrossOrigin(origins = {
+        "http://localhost:8080",
+        "https://rohans-portfolio-4tro.onrender.com"
+})
 public class CodeChefController {
 
     private final CodeChefRepository repository;
